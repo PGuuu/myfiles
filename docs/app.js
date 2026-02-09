@@ -119,19 +119,34 @@ fileInput.addEventListener("change", async (event) => {
 exportButton.addEventListener("click", exportToFolder);
 resetButton.addEventListener("click", clearWorld);
 closePreview.addEventListener("click", () => (preview.hidden = true));
+preview.addEventListener("click", (event) => {
+  if (event.target === preview) {
+    preview.hidden = true;
+  }
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !preview.hidden) {
+    preview.hidden = true;
+  }
+});
 
 async function importFiles(files) {
   for (const file of files) {
-    const arrayBuffer = await file.arrayBuffer();
-    const id = crypto.randomUUID();
-    const entry = {
-      id,
-      name: file.name,
-      data: arrayBuffer,
-      createdAt: Date.now(),
-    };
-    await saveEntry(entry);
-    await spawnPdf(entry);
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const id = crypto.randomUUID();
+      const entry = {
+        id,
+        name: file.name,
+        data: arrayBuffer,
+        createdAt: Date.now(),
+      };
+      await saveEntry(entry);
+      await spawnPdf(entry);
+    } catch (error) {
+      console.error("Failed to import PDF", error);
+      alert(`Failed to import ${file.name}. Please try another file.`);
+    }
   }
 }
 
@@ -181,14 +196,19 @@ async function renderPdfPage(data, pageNumber, scale) {
 }
 
 async function openPreview(entry) {
-  const canvas = await renderPdfPage(entry.data, 1, 2);
-  previewCanvas.width = canvas.width;
-  previewCanvas.height = canvas.height;
-  const context = previewCanvas.getContext("2d");
-  context.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-  context.drawImage(canvas, 0, 0);
-  previewMeta.textContent = `${entry.name} • Stored offline`;
-  preview.hidden = false;
+  try {
+    const canvas = await renderPdfPage(entry.data, 1, 2);
+    previewCanvas.width = canvas.width;
+    previewCanvas.height = canvas.height;
+    const context = previewCanvas.getContext("2d");
+    context.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+    context.drawImage(canvas, 0, 0);
+    previewMeta.textContent = `${entry.name} • Stored offline`;
+    preview.hidden = false;
+  } catch (error) {
+    console.error("Failed to render preview", error);
+    alert("Preview failed to load. Please re-import the PDF.");
+  }
 }
 
 async function exportToFolder() {

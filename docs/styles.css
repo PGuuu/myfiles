@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", system-ui, sans-serif;
+  background: #0b0f1b;
+  color: #f2f5ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 14, 27, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  opacity: 0.7;
+}
+
+.toolbar__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  background: #5468ff;
+  border: none;
+  color: #fefefe;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(84, 104, 255, 0.35);
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+}
+
+.sidebar {
+  padding: 2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 12, 20, 0.92);
+}
+
+.sidebar h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.drop-hint {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.drop-hint.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.preview {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 16, 0.85);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+}
+
+.preview__content {
+  background: #111827;
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  max-width: 80vw;
+}
+
+.preview__content canvas {
+  max-width: 70vw;
+  max-height: 70vh;
+  border-radius: 12px;
+  background: #0b1222;
+}
+
+.preview__meta {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF World</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div>
+        <h1>PDF World</h1>
+        <p>Drag PDFs into the world to turn them into books.</p>
+      </div>
+      <div class="toolbar__actions">
+        <button id="importButton">Import PDF</button>
+        <button id="exportButton">Export to Folder</button>
+        <button id="resetButton" class="ghost">Clear World</button>
+      </div>
+      <input id="fileInput" type="file" accept="application/pdf" multiple hidden />
+    </header>
+
+    <main>
+      <section id="stage" class="stage"></section>
+      <aside class="sidebar">
+        <h2>World Notes</h2>
+        <ul>
+          <li>Click a book to preview the first page.</li>
+          <li>Use your mouse to orbit and scroll to zoom.</li>
+          <li>Everything is saved offline in IndexedDB.</li>
+          <li>Export uses the File System Access API.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <div id="dropHint" class="drop-hint">
+      <div>
+        <h3>Drop PDFs to spawn new books</h3>
+        <p>Each PDF becomes a 3D object in your world.</p>
+      </div>
+    </div>
+
+    <div id="preview" class="preview" hidden>
+      <div class="preview__content">
+        <button id="closePreview" type="button">Close</button>
+        <canvas id="previewCanvas"></canvas>
+        <div class="preview__meta" id="previewMeta"></div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
